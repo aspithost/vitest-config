@@ -1,5 +1,11 @@
 I created this changelog with [@abelspithost/conventional-commits-changelog](https://github.com/aspithost/conventional-commits-changelog)
 
+## 0.2.4 (2026-11-30)
+
+### :construction_worker: Continuous Integration
+
+* run unit tests as part of ci and cicd ([93f9f0b](https://github.com/aspithost/vitest-config/commit/93f9f0bfe35cd62e3b32db1d56f24b9826fece0c))
+
 ## 0.2.3 (2026-11-30)
 
 ## 0.2.2 (2026-11-22)

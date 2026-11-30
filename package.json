@@ -1,6 +1,6 @@
 {
   "name": "@abelspithost/vitest-config",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Shared Vitest configuration preset for TypeScript projects",
   "keywords": [
     "vitest",
