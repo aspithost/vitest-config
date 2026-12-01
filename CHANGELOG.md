@@ -1,5 +1,11 @@
 I created this changelog with [@abelspithost/conventional-commits-changelog](https://github.com/aspithost/conventional-commits-changelog)
 
+## 0.2.5 (2026-12-01)
+
+### :bug: Bug Fixes
+
+* security patch ([b1ed21a](https://github.com/aspithost/vitest-config/commit/b1ed21ae636bdf042eb40d6bb7a975992b551785))
+
 ## 0.2.4 (2026-11-30)
 
 ### :construction_worker: Continuous Integration
