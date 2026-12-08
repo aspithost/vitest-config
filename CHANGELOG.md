@@ -1,5 +1,15 @@
 I created this changelog with [@abelspithost/conventional-commits-changelog](https://github.com/aspithost/conventional-commits-changelog)
 
+## 0.3.0 (2026-12-08)
+
+### :sparkles: Features
+
+* adds projectRoot param to easily resolve path alias ([8bebb9e](https://github.com/aspithost/vitest-config/commit/8bebb9ee5e91bfe1e7cceb40124279cf48bd54ab))
+
+### :bug: Bug Fixes
+
+* adds minimatch override to address vulnerable nested dependency ([417cc47](https://github.com/aspithost/vitest-config/commit/417cc47808d34170c59dbd05ba8880d9ef2f1b6b))
+
 ## 0.2.6 (2026-12-08)
 
 ### :books: Documentation
