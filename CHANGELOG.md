@@ -1,5 +1,11 @@
 I created this changelog with [@abelspithost/conventional-commits-changelog](https://github.com/aspithost/conventional-commits-changelog)
 
+## 0.2.6 (2026-12-08)
+
+### :books: Documentation
+
+* export src folder for improved dx ([015310f](https://github.com/aspithost/vitest-config/commit/015310fad79c5e57d143cc0ace568bfd02d9bf71))
+
 ## 0.2.5 (2026-12-01)
 
 ### :bug: Bug Fixes
