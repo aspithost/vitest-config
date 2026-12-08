@@ -17,6 +17,15 @@ describe('createVitestConfig', () => {
     });
   });
 
+  it('should resolve the @ alias relative to the supplied project root', () => {
+    const PROJECT_ROOT = join(process.cwd(), 'packages', 'components');
+    const config = createVitestConfig({ projectRoot: PROJECT_ROOT });
+
+    expect(config.resolve?.alias).toStrictEqual({
+      '@': join(PROJECT_ROOT, 'src'),
+    });
+  });
+
   it('should configure the default test environment and mock handling', () => {
     expect(config.test?.clearMocks).toBe(true);
     expect(config.test?.environment).toBe('node');
@@ -53,10 +62,21 @@ describe('createVitestConfig', () => {
         retry: 2,
       },
     };
-    const config = createVitestConfig(DEFAULTS);
+    const config = createVitestConfig({ overrides: DEFAULTS });
 
     expect(config.test?.environment).toBe(DEFAULTS.test.environment);
     expect(config.test?.retry).toBe(DEFAULTS.test.retry);
     expect(config.test?.clearMocks).toBe(true);
+  });
+
+  it('should let an explicit alias override the supplied project root', () => {
+    const PROJECT_ROOT = join(process.cwd(), 'packages', 'components');
+    const ALIAS = join(PROJECT_ROOT, 'custom');
+    const config = createVitestConfig({
+      projectRoot: PROJECT_ROOT,
+      overrides: { resolve: { alias: { '@': ALIAS } } },
+    });
+
+    expect(config.resolve?.alias).toStrictEqual({ '@': ALIAS });
   });
 });

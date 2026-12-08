@@ -35,21 +35,35 @@ import { createVitestConfig } from '@abelspithost/vitest-config';
 export default createVitestConfig();
 ```
 
-The configuration resolves the `@` alias to your project's `src` directory.
+By default, the configuration resolves the `@` alias to `src` under the current
+working directory.
 For example, `@/utils/format` resolves to `src/utils/format`.
 
-Pass a Vitest configuration object to customize the defaults:
+Pass an absolute `projectRoot` path to anchor the alias to a package directory,
+regardless of where you launch Vitest:
+
+```ts
+export default createVitestConfig({ projectRoot: import.meta.dirname });
+```
+
+The `projectRoot` option controls only the `@` alias. It does not change Vite's
+own `root` option; set that through `overrides` if you need it.
+
+Pass Vitest configuration through `overrides` to customize the defaults:
 
 ```ts
 export default createVitestConfig({
-  test: {
-    pool: 'forks',
-    globals: false,
+  projectRoot: import.meta.dirname,
+  overrides: {
+    test: {
+      pool: 'forks',
+      globals: false,
+    },
   },
 });
 ```
 
-The function merges your options with the preset using Vite's `mergeConfig`.
+The function merges your overrides with the preset using Vite's `mergeConfig`.
 Nested objects merge, consumer values override scalar defaults, and arrays
 concatenate. For example, a custom `test.include` pattern adds to the default
 `**/*.spec.ts` pattern rather than replacing it.
